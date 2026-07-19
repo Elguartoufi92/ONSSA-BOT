@@ -1,0 +1,15 @@
+data/raw/
+data/processed/
+data/chunks/
+index/faiss_index/
+index/metadata.json
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+Thumbs.db
