@@ -104,3 +104,18 @@ ONSSA BOT/
 
 ### Off-topic question deflection
 ![Off-topic Detection](docs/screenshots/off_topic_deflection.png)
+
+## Livrables
+
+| # | Livrable | Fichier |
+|---|---|---|
+| 1 | Code source (GitHub) | `github.com/...` (commit `9ba650a`) |
+| 2 | README avec instructions d'installation | `README.md` |
+| 3 | Application Streamlit | `app/` (main.py, chat/, rag/, ui/, utils/) |
+| 4 | Scripts d'ingestion et indexation | `scripts/` (scrape_onssa.py, clean_text.py, build_index.py, validate_index.py) |
+| 5 | Liste des pages ONSSA indexées | `data/indexed_pages.md` (66 pages) |
+| 6 | Documentation projet | `docs/architecture.md` + `docs/documentation.md` |
+| 7 | Questions d'exemple avec comportement attendu | `docs/sample_questions.md` (15 questions) |
+| 8 | Explication des choix architecturaux | `docs/architecture.md` |
+| 9 | Captures d'écran de l'application | `docs/screenshots/` (4 captures) |
+
