@@ -14,6 +14,7 @@ INDEX_DIR = PROJECT_ROOT / os.getenv("INDEX_PATH", "index/faiss_index")
 METADATA_PATH = PROJECT_ROOT / os.getenv("METADATA_PATH", "index/metadata.json")
 DATA_RAW = PROJECT_ROOT / os.getenv("DATA_RAW", "data/raw")
 DATA_CHUNKS = PROJECT_ROOT / os.getenv("DATA_CHUNKS", "data/chunks")
+CONVERSATIONS_DIR = PROJECT_ROOT / os.getenv("CONVERSATIONS_DIR", "data/conversations")
 
 TOP_K = 5
-MAX_CONTEXT_LENGTH = 3000
+MAX_CONTEXT_LENGTH = 2500

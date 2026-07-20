@@ -2,8 +2,14 @@ import requests
 
 from app.utils.config import MAX_CONTEXT_LENGTH, MODEL_NAME, OLLAMA_BASE_URL
 
+GREETING_SYSTEM_PROMPT = (
+    "Tu es l'assistant virtuel de l'ONSSA (Office National de Sécurité Sanitaire des Produits Alimentaires). "
+    "Réponds de manière amicale et brève en français. "
+    "Si l'utilisateur te pose une question sur les services de l'ONSSA, redirige-le vers les fonctionnalités du chatbot."
+)
 
-def generate_answer(query: str, context_chunks: list[dict], system_prompt: str) -> str:
+
+def generate_answer(query: str, context_chunks: list[dict], system_prompt: str, model: str = None) -> str:
     context_parts = []
     total_length = 0
 
@@ -30,7 +36,7 @@ Question: {query}
 Réponds en français en te basant uniquement sur le contexte ci-dessus."""
 
     payload = {
-        "model": MODEL_NAME,
+        "model": model or MODEL_NAME,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_message},
@@ -42,7 +48,7 @@ Réponds en français en te basant uniquement sur le contexte ci-dessus."""
         resp = requests.post(
             f"{OLLAMA_BASE_URL}/api/chat",
             json=payload,
-            timeout=120,
+            timeout=300,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -53,3 +59,30 @@ Réponds en français en te basant uniquement sur le contexte ci-dessus."""
         return "Erreur: La requête a expiré. Le modèle met trop de temps à répondre."
     except Exception as e:
         return f"Erreur lors de la génération: {str(e)}"
+
+
+def generate_greeting(query: str, model: str = None) -> str:
+    payload = {
+        "model": model or MODEL_NAME,
+        "messages": [
+            {"role": "system", "content": GREETING_SYSTEM_PROMPT},
+            {"role": "user", "content": query},
+        ],
+        "stream": False,
+    }
+
+    try:
+        resp = requests.post(
+            f"{OLLAMA_BASE_URL}/api/chat",
+            json=payload,
+            timeout=300,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        return data.get("message", {}).get("content", "")
+    except requests.ConnectionError:
+        return "Erreur: Impossible de se connecter à Ollama."
+    except requests.Timeout:
+        return "Erreur: Le modèle met trop de temps à répondre."
+    except Exception as e:
+        return f"Erreur: {str(e)}"

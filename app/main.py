@@ -8,7 +8,13 @@ import streamlit as st
 st.set_page_config(page_title="ONSSA Assistant", page_icon="🇲🇦", layout="wide")
 
 from app.chat.response import build_grounded_response
-from app.chat.session import add_message, get_messages, init_session
+from app.chat.session import (
+    add_message,
+    get_messages,
+    init_session,
+    new_conversation,
+    save_conversation,
+)
 from app.rag.retrieve import Retriever
 from app.ui.sidebar import render_sidebar
 
@@ -45,6 +51,9 @@ def main():
             st.markdown(msg["content"])
 
     if query := st.chat_input("Posez votre question sur l'ONSSA..."):
+        if not st.session_state.get("conversation_id"):
+            new_conversation()
+
         add_message("user", query)
         with st.chat_message("user"):
             st.markdown(query)
@@ -57,6 +66,7 @@ def main():
             st.markdown(answer)
 
         add_message("assistant", answer)
+        save_conversation()
 
 
 if __name__ == "__main__":

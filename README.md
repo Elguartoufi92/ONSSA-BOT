@@ -87,3 +87,20 @@ ONSSA BOT/
 | `EMBEDDING_MODEL` | Modèle d'embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
 | `INDEX_PATH` | Chemin vers l'index FAISS | `index/faiss_index` |
 | `METADATA_PATH` | Chemin vers les métadonnées | `index/metadata.json` |
+
+## Captures d'écran
+
+### Vue d'ensemble
+![Chat Overview](docs/screenshots/chat_overview.png)
+
+### Barre latérale
+![Sidebar Features](docs/screenshots/sidebar_features.png)
+
+### Exemple de question/réponse
+![Question Answer](docs/screenshots/question_answer.png)
+
+### Historique des conversations
+![Conversation History](docs/screenshots/conversation_history.png)
+
+### Off-topic question deflection
+![Off-topic Detection](docs/screenshots/off_topic_deflection.png)

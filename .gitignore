@@ -1,6 +1,7 @@
 data/raw/
 data/processed/
 data/chunks/
+data/conversations/
 index/faiss_index/
 index/metadata.json
 __pycache__/
@@ -13,3 +14,4 @@ dist/
 build/
 .DS_Store
 Thumbs.db
+.pytest_cache/
